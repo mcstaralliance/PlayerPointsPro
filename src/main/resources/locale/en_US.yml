@@ -26,6 +26,7 @@ argument-handler-value: 'Value [%input%] is not valid'
 votifier-voted: '&eThanks for voting on %service%! &b%amount% &ehas been added to your balance.'
 leaderboard-empty-entry: 'This could be you!'
 command-cooldown: '&cPlease wait before using that command again.'
+temporary-points-login-reminder: '&eYou currently have &b%amount% &etemporary points. The next batch expires in &b%days% &edays &7(%expiration%).'
 
 # Base Command Message
 base-command-color: '&e'

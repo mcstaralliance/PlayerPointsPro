@@ -26,6 +26,7 @@ argument-handler-value: '值 [%input%] 无效'
 votifier-voted: '&e感谢您在 %service% 上为我们投票! &b%amount% &e已经被添加到您的账户。'
 leaderboard-empty-entry: '这可能是你!'
 command-cooldown: '&c请等待一段时间再使用该命令。'
+temporary-points-login-reminder: '&e您当前拥有 &b%amount% &e临时点券，最近一批将在 &b%days% &e天后到期 &7（%expiration%）。'
 
 # 基础命令信息
 base-command-color: '&e'
