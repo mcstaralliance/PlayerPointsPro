@@ -21,6 +21,7 @@ permissions:
       playerpoints.take: true
       playerpoints.temporary: true
       playerpoints.permanent: true
+      playerpoints.exchange: true
       playerpoints.look: true
       playerpoints.pay: true
       playerpoints.set: true
@@ -51,6 +52,9 @@ permissions:
     default: op
   playerpoints.permanent:
     description: Gives access to permanent points management
+    default: op
+  playerpoints.exchange:
+    description: Gives access to permanent and temporary points exchange
     default: op
   playerpoints.look:
     description: Gives access to the look command

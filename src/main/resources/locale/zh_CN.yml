@@ -96,6 +96,13 @@ command-permanent-reset-success: '&a已清空 &b%player% &a的永久点券。'
 command-permanent-look-success: '&b%player% &e有 &b%permanent% &e永久点券。'
 command-permanent-not-enough: '&b%player% &c没有足够的永久点券。'
 
+# 点券互换命令
+command-exchange-description: '互换永久点券和临时点券'
+command-exchange-to-temporary-success: '&a已为 &b%player% &a完成点券互换。永久：&b%permanent%&a，临时：&b%temporary%&a。'
+command-exchange-to-permanent-success: '&a已为 &b%player% &a完成点券互换。临时：&b%temporary%&a，永久：&b%permanent%&a。'
+command-exchange-not-enough-permanent: '&b%player% &c没有足够的永久点券可供转换。'
+command-exchange-not-enough-temporary: '&b%player% &c没有足够的临时点券可供转换。'
+
 # 排行
 command-lead-description: '查看排行榜'
 command-lead-title: '&e排行榜 &7(页 #%page%/%pages%)'

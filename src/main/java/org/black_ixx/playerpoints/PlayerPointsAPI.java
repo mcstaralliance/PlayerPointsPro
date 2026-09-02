@@ -239,6 +239,34 @@ public class PlayerPointsAPI {
     }
 
     /**
+     * Exchanges permanent points for temporary points at a 1:1 ratio.
+     *
+     * @param playerId The player whose points are being exchanged
+     * @param sourceId The source performing the exchange, nullable
+     * @param amount The amount to exchange
+     * @param expiresAt The temporary points expiration timestamp in milliseconds
+     * @return true if the exchange was successful, false otherwise
+     */
+    public boolean exchangePermanentToTemporary(@NotNull UUID playerId, @Nullable UUID sourceId, int amount, long expiresAt) {
+        Objects.requireNonNull(playerId);
+        return this.plugin.getManager(DataManager.class).exchangePermanentToTemporary(playerId, sourceId, amount, expiresAt);
+    }
+
+    /**
+     * Exchanges temporary points for permanent points at a 1:1 ratio.
+     * The earliest-expiring temporary points are exchanged first.
+     *
+     * @param playerId The player whose points are being exchanged
+     * @param sourceId The source performing the exchange, nullable
+     * @param amount The amount to exchange
+     * @return true if the exchange was successful, false otherwise
+     */
+    public boolean exchangeTemporaryToPermanent(@NotNull UUID playerId, @Nullable UUID sourceId, int amount) {
+        Objects.requireNonNull(playerId);
+        return this.plugin.getManager(DataManager.class).exchangeTemporaryToPermanent(playerId, sourceId, amount);
+    }
+
+    /**
      * Looks at the number of points a player has formatted with number separators
      *
      * @param playerId The player to give points to

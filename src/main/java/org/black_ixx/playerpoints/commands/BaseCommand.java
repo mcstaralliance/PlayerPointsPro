@@ -59,6 +59,7 @@ public class BaseCommand extends PrimaryCommand {
                                 new BroadcastCommand(this.playerPoints),
                                 new ConvertCommand(this.playerPoints),
                                 new ExportCommand(this.playerPoints),
+                                new ExchangeCommand(this.playerPoints),
                                 new GiveAllCommand(this.playerPoints),
                                 new GiveCommand(this.playerPoints),
                                 new HelpCommand(this.playerPoints, this),

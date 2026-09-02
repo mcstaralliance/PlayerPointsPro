@@ -96,6 +96,13 @@ command-permanent-reset-success: '&aCleared permanent points for &b%player%&a.'
 command-permanent-look-success: '&b%player% &ehas &b%permanent% &epermanent points.'
 command-permanent-not-enough: '&b%player% &cdoes not have enough permanent points.'
 
+# Exchange Command
+command-exchange-description: 'Exchange permanent and temporary points'
+command-exchange-to-temporary-success: '&aExchanged points for &b%player%&a. Permanent: &b%permanent%&a, temporary: &b%temporary%&a.'
+command-exchange-to-permanent-success: '&aExchanged points for &b%player%&a. Temporary: &b%temporary%&a, permanent: &b%permanent%&a.'
+command-exchange-not-enough-permanent: '&b%player% &cdoes not have enough permanent points to exchange.'
+command-exchange-not-enough-temporary: '&b%player% &cdoes not have enough temporary points to exchange.'
+
 # Lead Command
 command-lead-description: 'View the leaderboard'
 command-lead-title: '&eLeaderboard &7(Page #%page%/%pages%)'

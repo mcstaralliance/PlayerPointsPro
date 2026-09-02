@@ -342,7 +342,8 @@ public class DataManager extends AbstractDataManager implements Listener {
     public boolean offsetPoints(TransactionType transactionType, UUID playerId, String sourceDescription, UUID source, int amount) {
         synchronized (this.getBalanceLock(playerId)) {
             int points = this.getEffectivePermanentPoints(playerId);
-            if ((long) points + amount < 0)
+            long updatedPoints = (long) points + amount;
+            if (updatedPoints < 0 || updatedPoints > Integer.MAX_VALUE)
                 return false;
 
             this.getPendingTransactions(playerId).add(new PendingTransaction(UpdateType.OFFSET, transactionType, sourceDescription, source, amount));
@@ -468,6 +469,36 @@ public class DataManager extends AbstractDataManager implements Listener {
                 return false;
             }
             return true;
+        }
+    }
+
+    public boolean exchangePermanentToTemporary(UUID playerId, UUID source, int amount, long expiresAt) {
+        if (amount <= 0 || expiresAt <= System.currentTimeMillis())
+            return false;
+
+        synchronized (this.getBalanceLock(playerId)) {
+            if (this.getEffectivePermanentPoints(playerId) < amount)
+                return false;
+
+            if (!this.giveTemporaryPoints(playerId, amount, expiresAt))
+                return false;
+
+            return this.offsetPoints(TransactionType.OFFSET, playerId, "Exchange permanent to temporary", source, -amount);
+        }
+    }
+
+    public boolean exchangeTemporaryToPermanent(UUID playerId, UUID source, int amount) {
+        if (amount <= 0)
+            return false;
+
+        synchronized (this.getBalanceLock(playerId)) {
+            if ((long) this.getEffectivePermanentPoints(playerId) + amount > Integer.MAX_VALUE)
+                return false;
+
+            if (!this.takeTemporaryPointsInternal(playerId, amount))
+                return false;
+
+            return this.offsetPoints(TransactionType.OFFSET, playerId, "Exchange temporary to permanent", source, amount);
         }
     }
 
